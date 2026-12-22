@@ -4,6 +4,7 @@ env:
   OPENCV_VERSION: '4.10.0'
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
@@ -68,6 +69,13 @@ jobs:
 
       - name: Build debug
         run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TraceGlass-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
 
       - name: Build release
         run: ./gradlew assembleRelease --no-daemon
